@@ -1,7 +1,7 @@
 # UTS Pemrograman Game (IN-47347) - Godot 4
 
 - **Nama:** Muhammad Izzaq Ibrahim
-- **NIM:** [Isi NIM Lengkap Anda] (Digit terakhir: 5)
+- **NIM:** [52304110015] (Digit terakhir: 5)
 - **Varian Tugas:** Digit Terakhir NIM 4–5 (Collectible: Apel, Efek: HP bertambah 1 dengan maksimum 5, HUD: Label `"HP: n/5"` di pojok kiri atas)
 
 ## Kontrol Permainan
