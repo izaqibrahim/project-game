@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://yhitw6mnt1ps"]
+
+[ext_resource type="PackedScene" uid="uid://dosa2apsumw5s" path="res://mannequiny-0.3.0.glb" id="1_4flbx"]
+[ext_resource type="Script" path="res://player.gd" id="2_plgd8"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_crx7y"]
+radius = 0.42
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cam"]
+radius = 0.25
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 1
+collision_mask = 1
+floor_max_angle = 0.959931
+safe_margin = 0.02
+script = ExtResource("2_plgd8")
+
+[node name="body" parent="." instance=ExtResource("1_4flbx")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_crx7y")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.945519, 0.325568, 0, -0.325568, 0.945519, 0, 0.25, 0)
+shape = SubResource("SphereShape3D_cam")
+spring_length = 4.8
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 68.0

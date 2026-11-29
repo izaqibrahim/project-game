@@ -1,0 +1,73 @@
+[gd_scene load_steps=10 format=3 uid="uid://c5applecollect05"]
+
+[ext_resource type="Script" path="res://apple.gd" id="1_applegd"]
+[ext_resource type="AudioStream" path="res://audio/apple_pickup.wav" id="2_applewav"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_apple_skin"]
+albedo_color = Color(0.92, 0.14, 0.16, 1)
+metallic = 0.1
+roughness = 0.22
+emission_enabled = true
+emission = Color(0.75, 0.08, 0.1, 1)
+emission_energy_multiplier = 0.22
+
+[sub_resource type="SphereMesh" id="SphereMesh_apple_body"]
+material = SubResource("StandardMaterial3D_apple_skin")
+radius = 0.36
+height = 0.68
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stem"]
+albedo_color = Color(0.36, 0.2, 0.09, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stem"]
+material = SubResource("StandardMaterial3D_stem")
+top_radius = 0.03
+bottom_radius = 0.04
+height = 0.22
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_leaf"]
+albedo_color = Color(0.22, 0.78, 0.26, 1)
+roughness = 0.4
+emission_enabled = true
+emission = Color(0.15, 0.55, 0.18, 1)
+emission_energy_multiplier = 0.18
+
+[sub_resource type="SphereMesh" id="SphereMesh_leaf"]
+material = SubResource("StandardMaterial3D_leaf")
+radius = 0.14
+height = 0.08
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]
+radius = 0.8
+
+[node name="Apple" type="Node3D"]
+script = ExtResource("1_applegd")
+
+[node name="AppleVisual" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="AppleVisual"]
+mesh = SubResource("SphereMesh_apple_body")
+
+[node name="StemMesh" type="MeshInstance3D" parent="AppleVisual"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 0.03, 0.38, 0)
+mesh = SubResource("CylinderMesh_stem")
+
+[node name="LeafMesh" type="MeshInstance3D" parent="AppleVisual"]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, 0.15, 0.42, 0)
+mesh = SubResource("SphereMesh_leaf")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_pickup")
+
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_applewav")
+bus = &"SFX"
